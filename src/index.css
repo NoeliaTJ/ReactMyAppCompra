@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Navbar y footer con azul Ryanair */
+.navbar,
+footer {
+  background-color: var(--color-primary) !important;
+}
+
+/* Botones primarios */
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: #052a73;
+  border-color: #052a73;
+}
+
+/* Menú hamburguesa desplegado */
+.navbar .navbar-collapse {
+  background-color: var(--color-primary);
+  padding: 0.5rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.navbar .navbar-nav .nav-link {
+  color: #fff;
+}
+
+.navbar .navbar-nav .nav-link:hover {
+  color: #adb5bd;
+}
+
+/* Transición suave para el corazón SVG */
+svg {
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+/* Azul Ryanair en navbar y footer */
+.navbar,
+footer {
+  background-color: var(--color-primary) !important;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #eef2f7;
+}
+

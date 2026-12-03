@@ -1,0 +1,41 @@
+/* Contenedor: grid de 5 columnas x 6 filas, gap de 8px */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr); /* 5 columnas iguales */
+  grid-template-rows: repeat(6, 1fr);    /* 6 filas iguales */
+  gap: 8px;                              /* espacio entre celdas */
+  height: 600px;                         /* alto total del grid */
+}
+
+/* Cada celda: borde y padding */
+.grid > * {
+  border: 1px solid black;
+  padding: 8px;
+}
+
+/* Celda 1: ocupa 4 columnas, fondo rojo */
+.grid > :nth-child(1) {
+  grid-column: span 4;
+  background-color: #ff6b6b;
+}
+
+/* Celda 2: ocupa 5 columnas (toda la fila) y 3 filas de alto, fondo amarillo */
+.grid > :nth-child(2) {
+  grid-column: span 5;
+  grid-row: span 3;
+  background-color: #feca57;
+}
+
+/* Celda 3: ocupa 4 columnas y 2 filas de alto, fondo azul */
+.grid > :nth-child(3) {
+  grid-column: span 4;
+  grid-row: span 2;
+  background-color: #48dbfb;
+}
+
+/* Celda 4: ocupa 3 columnas, fondo verde */
+.grid > :nth-child(4) {
+  grid-column: span 3;
+  background-color: #1dd1a1;
+}
+

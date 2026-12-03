@@ -1,0 +1,24 @@
+/* Mi contenedor: flex horizontal, reparte espacio entre items */
+.container {
+  width: 13rem;                    /* ancho fijo */
+  height: 8rem;                    /* alto fijo */
+  background-color: #686767;       /* fondo gris */
+  margin: 0 auto;                  /* centro el contenedor en la página */
+  display: flex;                   /* activo flexbox */
+  justify-content: space-evenly;   /* reparto espacio igual entre items */
+  align-items: center;             /* centro verticalmente los items */
+}
+
+/* Cada item: caja cuadrada de 2rem, con el texto centrado dentro */
+.item {
+  width: 2rem;
+  height: 2rem;
+  background-color: rgb(93, 239, 239); /* fondo cian */
+  display: flex;           /* centro el texto dentro de la caja */
+  justify-content: center; /* centro horizontal */
+  align-items: center;     /* centro vertical */
+}
+
+
+/* Tenia duplicado el Flexbox.module xD*/
+
