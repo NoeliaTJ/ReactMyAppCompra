@@ -4,6 +4,7 @@ import CestaCompra from "./components/CestaCompra";
 import Contador from "./components/Contador";
 import Favoritos from "./components/Favoritos";
 import DetallesCesta from "./components/DetallesCesta";
+import Formulario from "./components/Formulario";
 
 function App() {
   const [favoritos, setFavoritos] = useState([]);
@@ -74,6 +75,9 @@ function App() {
           idioma={idioma}
           cambiarCantidad={cambiarCantidad}
         />
+      </div>
+      <div id="formulario">
+        <Formulario />
       </div>
     </Layout>
   );
