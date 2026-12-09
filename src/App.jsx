@@ -5,6 +5,7 @@ import Contador from "./components/Contador";
 import Favoritos from "./components/Favoritos";
 import DetallesCesta from "./components/DetallesCesta";
 import Formulario from "./components/Formulario";
+import TaskPage from "./components/TaskPage";
 
 function App() {
   const [favoritos, setFavoritos] = useState([]);
@@ -50,7 +51,12 @@ function App() {
   const total = cesta.reduce((sum, c) => sum + c.precio * c.cantidad, 0);
 
   return (
-    <Layout idioma={idioma} setIdioma={setIdioma} busqueda={busqueda} setBusqueda={setBusqueda}>
+    <Layout
+      idioma={idioma}
+      setIdioma={setIdioma}
+      busqueda={busqueda}
+      setBusqueda={setBusqueda}
+    >
       <div id="productos">
         <CestaCompra
           favoritos={favoritos}
@@ -76,8 +82,11 @@ function App() {
           cambiarCantidad={cambiarCantidad}
         />
       </div>
-      <div id="formulario">
+      <div id="formulario" style={{ marginTop: "4rem", paddingTop: "2rem", borderTop: "3px solid #dee2e6" }}>
         <Formulario />
+      </div>
+      <div id="tareas">
+        <TaskPage idioma={idioma} />
       </div>
     </Layout>
   );

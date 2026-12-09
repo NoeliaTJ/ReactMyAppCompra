@@ -5,7 +5,7 @@ function Formulario() {
         event.preventDefault()
         console.log("Formu enviado")
         console.log(form)
-        setForm({ title: "", price: "", category: "" }) // ← vacía los campos
+        setForm({ title: "", price: "", category: "" })
     }
 
     const [form, setForm] = useState({ title: "", price: "", category: "" })
@@ -17,6 +17,7 @@ function Formulario() {
     return (
       <>
         <form onSubmit={enviar}>
+          <h3>Formulario</h3>
           <input name="title" value={form.title} onChange={manejarCambio} />
           <input name="price" value={form.price} onChange={manejarCambio} />
           <select
@@ -36,4 +37,5 @@ function Formulario() {
 }
 
 export default Formulario;
+
 
