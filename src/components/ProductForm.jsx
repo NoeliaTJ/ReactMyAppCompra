@@ -21,11 +21,11 @@ function ProductForm({ productoEditando, onSave, onCancel, idioma }) {
       setForm(FORM_VACIO);
     }
     setError("");
-  }, [productoEditando, setForm, setError]);
+  }, [productoEditando]);
 
   // Al enviar: valido campos, precio > 0, y llamo a onSave
   const enviar = (event) => {
-    event.preventDefault(); // Evita que el navegador recargue la página
+    event.preventDefault();
     if (form.title.trim() === "" || form.price === "" || form.category === "") {
       setError(t.rellenaCampos);
       return;
@@ -51,22 +51,29 @@ function ProductForm({ productoEditando, onSave, onCancel, idioma }) {
           {productoEditando ? t.editarProducto : t.nuevoProducto}
         </h3>
 
+        {/* Añadí labels con htmlFor para accesibilidad (WCAG 1.3.1) */}
+        <label className="form-label" htmlFor="prod-title">{t.titulo}</label>
         <input
+          id="prod-title"
           className="form-control mb-2"
           name="title"
-          placeholder={t.titulo}
           value={form.title}
           onChange={manejarCambio}
         />
+
+        <label className="form-label" htmlFor="prod-price">{t.precio}</label>
         <input
+          id="prod-price"
           className="form-control mb-2"
           name="price"
           type="number"
-          placeholder={t.precio}
           value={form.price}
           onChange={manejarCambio}
         />
+
+        <label className="form-label" htmlFor="prod-category">{t.eligeCategoria}</label>
         <select
+          id="prod-category"
           className="form-select mb-2"
           name="category"
           value={form.category}
@@ -78,8 +85,8 @@ function ProductForm({ productoEditando, onSave, onCancel, idioma }) {
           <option value="hogar">{t.hogar}</option>
         </select>
 
-        {/* Mensaje de error (solo si hay uno) */}
-        {error !== "" && <p className="text-danger">{error}</p>}
+        {/* role="alert" para que el screen reader anuncie el error */}
+        {error !== "" && <p className="text-danger" role="alert">{error}</p>}
 
         <button type="submit" className="btn btn-primary btn-sm">
           {productoEditando ? t.guardarCambios : t.anadirProducto}
@@ -97,3 +104,4 @@ function ProductForm({ productoEditando, onSave, onCancel, idioma }) {
 }
 
 export default ProductForm;
+

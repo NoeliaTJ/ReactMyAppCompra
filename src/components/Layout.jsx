@@ -20,7 +20,7 @@ function Layout({ children, busqueda, setBusqueda, idioma, setIdioma }) {
               placeholder={t.buscar}
               value={busqueda}
               onChange={(e) => setBusqueda(e.target.value)}
-              aria-label="Buscar"
+              aria-label={t.buscar}
             />
           </form>
 
@@ -28,18 +28,23 @@ function Layout({ children, busqueda, setBusqueda, idioma, setIdioma }) {
             className="form-select form-select-sm w-auto me-2"
             value={idioma}
             onChange={(e) => setIdioma(e.target.value)}
-            aria-label="Idioma"
+            aria-label={t.idioma}
           >
             {idiomas.map((id) => (
               <option key={id.code} value={id.code}>{id.name}</option>
             ))}
           </select>
 
+          {/* Añadí aria-expanded y aria-controls para que el screen reader
+              sepa que este botón abre/cierra el menú de navegación */}
           <button
             className="navbar-toggler"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#navbarNav"
+            aria-expanded="false"
+            aria-controls="navbarNav"
+            aria-label="Abrir menú"
           >
             <span className="navbar-toggler-icon"></span>
           </button>
@@ -76,8 +81,8 @@ function Layout({ children, busqueda, setBusqueda, idioma, setIdioma }) {
         </div>
       </footer>
     </>
-  )
+  );
 }
 
-export default Layout
+export default Layout;
 

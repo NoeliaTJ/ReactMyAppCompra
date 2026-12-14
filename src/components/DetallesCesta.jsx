@@ -1,8 +1,7 @@
 import { traducciones } from "../data/traducciones";
 
-// Recibo cesta, quitarDeCesta, total e idioma como props desde App.jsx
-function DetallesCesta({ cesta, quitarDeCesta, total, idioma }) {
-  // Accedo a las traducciones del idioma actual
+// Ahora recibo cambiarCantidad como prop adicional
+function DetallesCesta({ cesta, quitarDeCesta, total, idioma, cambiarCantidad }) {
   const t = traducciones[idioma];
 
   return (
@@ -11,7 +10,6 @@ function DetallesCesta({ cesta, quitarDeCesta, total, idioma }) {
         <h4>{t.detalles}</h4>
         <div className="accordion" id="accordionCesta">
 
-          {/* Sección 1: Mi cesta (abierta por defecto) */}
           <div className="accordion-item">
             <h2 className="accordion-header">
               <button className="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
@@ -20,24 +18,41 @@ function DetallesCesta({ cesta, quitarDeCesta, total, idioma }) {
             </h2>
             <div id="collapse1" className="accordion-collapse collapse show" data-bs-parent="#accordionCesta">
               <div className="accordion-body">
-                {/* Si la cesta está vacía, muestro un texto */}
                 {cesta.length === 0 && <p className="text-muted">Tu cesta está vacía.</p>}
-                {/* Recorro la cesta y muestro cada producto con su cantidad */}
                 <ul className="list-group">
                   {cesta.map((c) => (
                     <li key={c.id} className="list-group-item d-flex justify-content-between align-items-center">
-                      <span>{c.nombre} × {c.cantidad} — {c.precio * c.cantidad} €</span>
-                      {/* Botón para quitar de la cesta */}
-                      <button
-                        className="btn btn-outline-danger btn-sm"
-                        onClick={() => quitarDeCesta(c.id)}
-                      >
-                        ✕
-                      </button>
+                      <span>{c.nombre} — {c.precio * c.cantidad} €</span>
+                      <div className="d-flex align-items-center gap-1">
+                        {/* Botón menos: resta 1 unidad */}
+                        <button
+                          className="btn btn-outline-secondary btn-sm"
+                          onClick={() => cambiarCantidad(c.id, -1)}
+                          aria-label={`Restar ${c.nombre}`}
+                        >
+                          −
+                        </button>
+                        <span className="badge bg-secondary">{c.cantidad}</span>
+                        {/* Botón más: suma 1 unidad */}
+                        <button
+                          className="btn btn-outline-secondary btn-sm"
+                          onClick={() => cambiarCantidad(c.id, 1)}
+                          aria-label={`Añadir ${c.nombre}`}
+                        >
+                          +
+                        </button>
+                        {/* Botón eliminar */}
+                        <button
+                          className="btn btn-outline-danger btn-sm"
+                          onClick={() => quitarDeCesta(c.id)}
+                          aria-label={`Quitar ${c.nombre}`}
+                        >
+                          ✕
+                        </button>
+                      </div>
                     </li>
                   ))}
                 </ul>
-                {/* Total de la cesta */}
                 {cesta.length > 0 && (
                   <p className="mt-2 fw-bold mb-0">Total: {total} €</p>
                 )}
@@ -45,7 +60,6 @@ function DetallesCesta({ cesta, quitarDeCesta, total, idioma }) {
             </div>
           </div>
 
-          {/* Sección 2: Envío y pago (cerrada) */}
           <div className="accordion-item">
             <h2 className="accordion-header">
               <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
@@ -60,7 +74,6 @@ function DetallesCesta({ cesta, quitarDeCesta, total, idioma }) {
             </div>
           </div>
 
-          {/* Sección 3: Devoluciones (cerrada) */}
           <div className="accordion-item">
             <h2 className="accordion-header">
               <button className="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
@@ -81,3 +94,4 @@ function DetallesCesta({ cesta, quitarDeCesta, total, idioma }) {
 }
 
 export default DetallesCesta;
+

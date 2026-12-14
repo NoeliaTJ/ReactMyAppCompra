@@ -1,17 +1,34 @@
+/* Importo la fuente Poppins (debe ser la PRIMERA regla del archivo) */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
+/* Definí la variable de color principal (azul Ryanair) */
+:root {
+  --color-primary: #07205c;
+}
+
+/* Establecí la fuente global y el fondo de la página */
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
+  background-color: #eef2f7;
 }
 
-/* Navbar y footer con azul Ryanair */
+/* Hice que el contenedor raíz sea flex para que el footer se pegue abajo
+   incluso cuando hay poco contenido */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Pinté la navbar y el footer con el azul principal
+   (!important para sobreescribir bg-dark de Bootstrap) */
 .navbar,
 footer {
   background-color: var(--color-primary) !important;
 }
 
-/* Botones primarios */
+/* Botones primarios con el azul principal */
 .btn-primary {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
@@ -22,13 +39,14 @@ footer {
   border-color: #052a73;
 }
 
-/* Menú hamburguesa desplegado */
+/* Menú hamburguesa desplegado: fondo azul + padding */
 .navbar .navbar-collapse {
   background-color: var(--color-primary);
   padding: 0.5rem 1rem;
   margin-top: 0.5rem;
 }
 
+/* Links del menú: blanco, hover gris claro */
 .navbar .navbar-nav .nav-link {
   color: #fff;
 }
@@ -42,15 +60,81 @@ svg {
   transition: fill 0.2s, stroke 0.2s;
 }
 
-/* Azul Ryanair en navbar y footer */
-.navbar,
-footer {
-  background-color: var(--color-primary) !important;
+/* Hice que el placeholder tenga más contraste (WCAG AA requiere 4.5:1).
+   Bootstrap lo pone en #ced4da (ratio ~2.5:1 → falla).
+   Con #495057 el ratio sube a ~7:1 → pasa AA y AAA */
+input::placeholder,
+.form-control::placeholder {
+  color: #495057;
 }
 
-body {
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-  background-color: #eef2f7;
+/* === FIXES DE CONTRASTE PARA VISBUG (v2 - usando variables de Bootstrap 5) === */
+
+/* 1. BOTÓN "AÑADIR" (btn-primary):
+   Forcé el hover con !important porque Bootstrap aplica --bs-btn-hover-bg
+   que puede ser más claro que tu azul Ryanair */
+.btn-primary {
+  --bs-btn-bg: var(--color-primary) !important;
+  --bs-btn-border-color: var(--color-primary) !important;
+  --bs-btn-hover-bg: #052a73 !important;
+  --bs-btn-hover-border-color: #052a73 !important;
+  --bs-btn-color: #fff !important;
+  --bs-btn-hover-color: #fff !important;
+}
+
+/* 2. BADGE "EN STOCK" (bg-success):
+   Forcé la variable de Bootstrap en vez de background-color directo */
+.badge.bg-success {
+  --bs-badge-bg: #146c43 !important;
+  --bs-badge-color: #fff !important;
+}
+
+/* 3. "TU CESTA ESTÁ VACÍA" (text-muted):
+   El fondo de tu página es #eef2f7, no blanco.
+   #5a6268 sobre #eef2f7 → ratio ~5.2:1 (pasa AA) */
+.text-muted {
+  color: #4a5258 !important;
+}
+
+/* 4. BOTONES "BORRAR" (btn-outline-danger):
+   Forcé las variables de Bootstrap para el estado normal Y el hover */
+.btn-outline-danger {
+  --bs-btn-color: #a02030 !important;
+  --bs-btn-border-color: #a02030 !important;
+  --bs-btn-hover-bg: #a02030 !important;
+  --bs-btn-hover-border-color: #a02030 !important;
+  --bs-btn-hover-color: #fff !important;
+}
+
+/* 5. FOOTER:
+   El <small> tiene font-size: 80% → VisBug lo trata como texto pequeño (requiere 4.5:1).
+   Blanco sobre #07205c → ratio ~10:1 (pasa). El problema puede ser que VisBug
+   mide el <small> contra el fondo de la página (#eef2f7) si el footer no cubre bien.
+   Forcé el color del texto y el fondo del footer */
+footer {
+  background-color: var(--color-primary) !important;
+  color: #fff !important;
+}
+footer small {
+  color: #fff !important;
+}
+
+
+/* Carousel captions: fondo oscuro semitransparente para garantizar contraste
+   del texto blanco sobre cualquier imagen */
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.5rem;
+  border-radius: 4px;
+}
+
+/* nav-link inactiva: subí la opacidad de 0.55 a 0.85 para pasar contraste */
+.navbar-dark .nav-link {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* btn-close: lo volví más visible con un filtro CSS */
+.btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }
 

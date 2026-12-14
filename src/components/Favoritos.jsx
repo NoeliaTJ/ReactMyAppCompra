@@ -13,18 +13,15 @@ function Favoritos({ favoritos, toggleFavorito, idioma }) {
   // Cuando el usuario quita un favorito, llamo a toggleFavorito y actualizo el mensaje
   const quitar = (producto) => {
     toggleFavorito(producto);
-    // Uso t.eliminado ("eliminado de favoritos") en vez de t.quitar ("Quitar")
     setMensaje(`${producto.nombre} ${t.eliminado}`);
   };
 
-  // Devuelvo el JSX del componente
   return (
     <div className={styles.favoritos}>
       {/* Título con el número de favoritos actuales */}
       <h3>{t.misFavoritos} ({favoritos.length})</h3>
 
       {/* Muestro el mensaje si hay uno (alert con animación fadeIn, desaparece solo a los 3s) */}
-      {/* btn-close = botón X para cerrar antes de los 3s */}
       {mensaje && (
         <div className="alert alert-info d-flex align-items-center justify-content-between py-2 px-3 mb-3" role="alert">
           <span>{mensaje}</span>
@@ -41,12 +38,12 @@ function Favoritos({ favoritos, toggleFavorito, idioma }) {
           <li key={f.id} className="list-group-item d-flex justify-content-between align-items-center">
             {/* Nombre y precio del producto */}
             <span>{f.nombre} — {f.precio} €</span>
-            {/* Botón de corazón SVG (siempre relleno rojo porque ya está en favoritos) */}
-            {/* Al pulsarlo, se quita de la lista y se dispara el mensaje */}
+            {/* Añadí aria-label con el nombre del producto en vez de title,
+                para que el screen reader sepa exactamente qué se está quitando */}
             <button
               className="btn btn-sm border-0 p-0"
               onClick={() => quitar(f)}
-              title={t.quitar}
+              aria-label={`${t.quitar} ${f.nombre}`}
             >
               <svg
                 width="20"
@@ -57,6 +54,7 @@ function Favoritos({ favoritos, toggleFavorito, idioma }) {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                aria-hidden="true"
               >
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
@@ -68,6 +66,5 @@ function Favoritos({ favoritos, toggleFavorito, idioma }) {
   );
 }
 
-// Exporto el componente para poder importarlo en App.jsx
 export default Favoritos;
 

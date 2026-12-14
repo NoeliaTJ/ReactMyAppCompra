@@ -21,11 +21,11 @@ function TaskForm({ tareaEditando, onSave, onCancel, idioma }) {
       setForm(TASK_VACIA);
     }
     setError("");
-  }, [tareaEditando, setForm, setError]);
+  }, [tareaEditando]);
 
   // Al enviar: valido que el título no esté vacío y llamo a onSave
   const enviar = (event) => {
-    event.preventDefault(); // Evita que el navegador recargue la página
+    event.preventDefault();
     if (form.title.trim() === "") {
       setError(t.escribeTitulo);
       return;
@@ -48,26 +48,31 @@ function TaskForm({ tareaEditando, onSave, onCancel, idioma }) {
           {tareaEditando ? t.editarTarea : t.nuevaTarea}
         </h3>
 
+        {/* Añadí label con htmlFor para que los screen readers sepan qué es el campo */}
+        <label className="form-label" htmlFor="task-title">{t.tituloTarea}</label>
         <input
+          id="task-title"
           className="form-control mb-2"
           name="title"
-          placeholder={t.tituloTarea}
           value={form.title}
           onChange={manejarCambio}
         />
+
         <div className="form-check mb-2">
           <input
+            id="task-done"
             className="form-check-input"
             type="checkbox"
             name="done"
             checked={form.done}
             onChange={manejarCambio}
           />
-          <label className="form-check-label">{t.completada}</label>
+          {/* Conecté el label al checkbox con htmlFor */}
+          <label className="form-check-label" htmlFor="task-done">{t.completada}</label>
         </div>
 
-        {/* Mensaje de error (solo si hay uno) */}
-        {error !== "" && <p className="text-danger">{error}</p>}
+        {/* role="alert" hace que el screen reader anuncie el error al aparecer */}
+        {error !== "" && <p className="text-danger" role="alert">{error}</p>}
 
         <button type="submit" className="btn btn-primary btn-sm">
           {tareaEditando ? t.guardarCambios : t.anadirTarea}

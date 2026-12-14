@@ -4,15 +4,26 @@ import CestaCompra from "./components/CestaCompra";
 import Contador from "./components/Contador";
 import Favoritos from "./components/Favoritos";
 import DetallesCesta from "./components/DetallesCesta";
-import Formulario from "./components/Formulario";
+import ProductForm from "./components/ProductForm";
+import ProductListForm from "./components/ProductListForm";
 import TaskPage from "./components/TaskPage";
 
+const PRODUCTOS_INICIALES = [
+  { id: 1, title: 'Gatito Pro 15"', price: 1299, category: "electronica" },
+  { id: 2, title: "Gatete BT", price: 89, category: "accesorios" },
+  { id: 3, title: "Gatin Mecánico", price: 149, category: "accesorios" },
+];
+
 function App() {
+  // === Estados ===
   const [favoritos, setFavoritos] = useState([]);
   const [busqueda, setBusqueda] = useState("");
   const [idioma, setIdioma] = useState("es");
   const [cesta, setCesta] = useState([]);
+  const [productos, setProductos] = useState(PRODUCTOS_INICIALES);
+  const [editandoProducto, setEditandoProducto] = useState(null);
 
+  // === Favoritos ===
   const toggleFavorito = (producto) => {
     setFavoritos((prev) => {
       if (prev.some((f) => f.id === producto.id)) {
@@ -22,6 +33,7 @@ function App() {
     });
   };
 
+  // === Cesta ===
   const anadirACesta = (producto) => {
     setCesta((prev) => {
       const existe = prev.find((c) => c.id === producto.id);
@@ -50,6 +62,34 @@ function App() {
 
   const total = cesta.reduce((sum, c) => sum + c.precio * c.cantidad, 0);
 
+  // === CRUD de productos ===
+  const crearProducto = (datos) => {
+    const nuevo = { ...datos, id: Date.now(), price: Number(datos.price) };
+    setProductos((prev) => [...prev, nuevo]);
+  };
+
+  const actualizarProducto = (datos) => {
+    setProductos((prev) =>
+      prev.map((p) =>
+        p.id === datos.id ? { ...p, ...datos, price: Number(datos.price) } : p
+      )
+    );
+    setEditandoProducto(null);
+  };
+
+  const borrarProducto = (id) => {
+    setProductos((prev) => prev.filter((p) => p.id !== id));
+    if (editandoProducto && editandoProducto.id === id) setEditandoProducto(null);
+  };
+
+  const guardarProducto = (datos) => {
+    if (editandoProducto) {
+      actualizarProducto(datos);
+    } else {
+      crearProducto(datos);
+    }
+  };
+
   return (
     <Layout
       idioma={idioma}
@@ -67,12 +107,19 @@ function App() {
           cesta={cesta}
         />
       </div>
+
       <div id="contador">
         <Contador idioma={idioma} />
       </div>
+
       <div id="favoritos">
-        <Favoritos favoritos={favoritos} toggleFavorito={toggleFavorito} idioma={idioma} />
+        <Favoritos
+          favoritos={favoritos}
+          toggleFavorito={toggleFavorito}
+          idioma={idioma}
+        />
       </div>
+
       <div id="cesta">
         <DetallesCesta
           cesta={cesta}
@@ -82,9 +129,25 @@ function App() {
           cambiarCantidad={cambiarCantidad}
         />
       </div>
-      <div id="formulario" style={{ marginTop: "4rem", paddingTop: "2rem", borderTop: "3px solid #dee2e6" }}>
-        <Formulario />
+
+      <div
+        id="formulario"
+        style={{ marginTop: "4rem", paddingTop: "2rem", borderTop: "3px solid #dee2e6" }}
+      >
+        <ProductForm
+          productoEditando={editandoProducto}
+          onSave={guardarProducto}
+          onCancel={() => setEditandoProducto(null)}
+          idioma={idioma}
+        />
+        <ProductListForm
+          productos={productos}
+          onEdit={setEditandoProducto}
+          onDelete={borrarProducto}
+          idioma={idioma}
+        />
       </div>
+
       <div id="tareas">
         <TaskPage idioma={idioma} />
       </div>
@@ -93,4 +156,3 @@ function App() {
 }
 
 export default App;
-

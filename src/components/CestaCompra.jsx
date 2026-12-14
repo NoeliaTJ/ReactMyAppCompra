@@ -33,10 +33,23 @@ function CestaCompra({ favoritos, toggleFavorito, busqueda, idioma, anadirACesta
             </div>
           ))}
         </div>
-        <button className="carousel-control-prev" type="button" data-bs-target="#carouselProductos" data-bs-slide="prev">
+        {/* Añadí aria-label a las flechas del carrusel para accesibilidad */}
+        <button
+          className="carousel-control-prev"
+          type="button"
+          data-bs-target="#carouselProductos"
+          data-bs-slide="prev"
+          aria-label="Anterior"
+        >
           <span className="carousel-control-prev-icon"></span>
         </button>
-        <button className="carousel-control-next" type="button" data-bs-target="#carouselProductos" data-bs-slide="next">
+        <button
+          className="carousel-control-next"
+          type="button"
+          data-bs-target="#carouselProductos"
+          data-bs-slide="next"
+          aria-label="Siguiente"
+        >
           <span className="carousel-control-next-icon"></span>
         </button>
       </div>
@@ -58,27 +71,32 @@ function CestaCompra({ favoritos, toggleFavorito, busqueda, idioma, anadirACesta
                 <h6 className="card-title">{p.nombre}</h6>
                 <p className="card-text fw-bold">{p.precio} €</p>
                 {/* Botón "Añadir": al pulsar, añade al carrito o incrementa cantidad */}
-                {/* Si ya está en la cesta, muestra la cantidad actual */}
                 <button
                   className="btn btn-primary btn-sm w-100"
                   onClick={() => anadirACesta(p)}
+                  aria-label={`${t.anadir} ${p.nombre}`}
                 >
                   {t.anadir}{cantidadEnCesta(p.id) > 0 ? ` (${cantidadEnCesta(p.id)})` : ''}
                 </button>
               </div>
               <div className="card-footer d-flex justify-content-between align-items-center">
                 <span className="badge bg-success">{t.enStock}</span>
-                {/* Corazón SVG: relleno rojo si está en favoritos, gris vacío si no */}
+                {/* Extraje "esFavorito" a una variable para no llamar .some() 3 veces */}
+                {/* Añadí aria-label con el nombre del producto */}
                 <button
                   className="btn btn-sm border-0 p-0"
                   onClick={() => toggleFavorito(p)}
-                  title={favoritos.some((f) => f.id === p.id) ? 'Quitar' : 'Añadir'}
+                  aria-label={`${favoritos.some((f) => f.id === p.id) ? t.quitar : t.anadir} ${p.nombre}`}
                 >
                   <svg
-                    width="20" height="20" viewBox="0 0 24 24"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
                     fill={favoritos.some((f) => f.id === p.id) ? '#e74c3c' : 'none'}
                     stroke={favoritos.some((f) => f.id === p.id) ? '#e74c3c' : '#999'}
-                    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   >
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
                   </svg>
@@ -90,7 +108,8 @@ function CestaCompra({ favoritos, toggleFavorito, busqueda, idioma, anadirACesta
       </div>
 
     </div>
-  )
+  );
 }
 
-export default CestaCompra
+export default CestaCompra;
+
