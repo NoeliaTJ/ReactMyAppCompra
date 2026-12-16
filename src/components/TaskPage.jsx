@@ -4,49 +4,68 @@ import TaskForm from "./TaskForm";
 import TaskList from "./TaskList";
 import { traducciones } from "../data/traducciones";
 
-const TAREAS_INICIALES = [
-  { id: 1, title: "Aprender React", done: true },
-  { id: 2, title: "Hacer ejercicio", done: false },
-];
+// Importo la base de datos y las funciones de Firestore
+import db from "../firebase";
+import { collection, addDoc, getDocs, updateDoc, deleteDoc, doc, onSnapshot } from "firebase/firestore";
 
 // Recibo idioma, anadirACesta, quitarDeCesta y onTareasChange
 function TaskPage({ idioma, anadirACesta, quitarDeCesta, onTareasChange }) {
   const t = traducciones[idioma];
 
-  const [tareas, setTareas] = useState(TAREAS_INICIALES);
+  const [tareas, setTareas] = useState([]);
   const [editando, setEditando] = useState(null);
+  const [cargando, setCargando] = useState(true);
 
-  // Cuando tareas cambia, le aviso a App para que el Contador se actualice
+  // Cuando tareas cambia, le aviso a App (para el Contador)
   useEffect(() => {
     onTareasChange?.(tareas);
   }, [tareas]);
 
-  // C -> CREAR: añade una tarea nueva con id único
-  const crearTarea = (datos) => {
-    const nueva = { ...datos, id: Date.now() };
-    setTareas([...tareas, nueva]);
+  // Me suscribo a la colección "tareas" de Firestore.
+  // onSnapshot me actualiza en tiempo real: si alguien añade/borra/edita,
+  // el array se refresca solo sin recargar la página.
+  useEffect(() => {
+    const tareasRef = collection(db, "tareas");
+
+    const unsubscribe = onSnapshot(tareasRef, (snapshot) => {
+      // Convierto el snapshot de Firestore a un array de objetos
+      const lista = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setTareas(lista);
+      setCargando(false);
+    });
+
+    // Al desmontar, me desuscribo para no seguir recibiendo actualizaciones
+    return () => unsubscribe();
+  }, []);
+
+  // C -> CREAR: añado el documento a Firestore
+  const crearTarea = async (datos) => {
+    await addDoc(collection(db, "tareas"), datos);
   };
 
-  // D -> DELETE: filtra la lista. Si estaba completada, la quito del carrito
-  const borrarTarea = (id) => {
+  // D -> DELETE: borro el documento por su id
+  const borrarTarea = async (id) => {
     const task = tareas.find((task) => task.id === id);
-    setTareas(tareas.filter((task) => task.id !== id));
+    await deleteDoc(doc(db, "tareas", id));
     if (editando && editando.id === id) setEditando(null);
     if (task && task.done) {
       quitarDeCesta(id);
     }
   };
 
-  // U -> UPDATE: reemplaza la tarea. Si cambia "done", sincronizo con el carrito
-  const actualizarTarea = (datos) => {
+  // U -> UPDATE: actualizo el documento en Firestore
+  const actualizarTarea = async (datos) => {
     const anterior = tareas.find((task) => task.id === datos.id);
-    setTareas(tareas.map((task) => (task.id === datos.id ? datos : task)));
+    const { id, ...datosSinId } = datos; // No guardo el id en el documento
 
-    // Si pasó de "no completada" a "completada" → añado al carrito
+    await updateDoc(doc(db, "tareas", id), datosSinId);
+
     if (datos.done && !anterior?.done) {
       anadirACesta({ id: datos.id, nombre: datos.title, precio: 0 });
     }
-    // Si pasó de "completada" a "no completada" → quito del carrito
     if (!datos.done && anterior?.done) {
       quitarDeCesta(datos.id);
     }
@@ -54,7 +73,7 @@ function TaskPage({ idioma, anadirACesta, quitarDeCesta, onTareasChange }) {
     setEditando(null);
   };
 
-  // Función central: si hay tarea en edición → actualizar; si no → crear
+  // Función central: crear o actualizar
   const guardar = (datos) => {
     if (editando) {
       actualizarTarea(datos);
@@ -62,6 +81,15 @@ function TaskPage({ idioma, anadirACesta, quitarDeCesta, onTareasChange }) {
       crearTarea(datos);
     }
   };
+
+  // Mientras carga desde Firestore, muestro un texto
+  if (cargando) {
+    return (
+      <div className={styles.taskPage}>
+        <p className="text-muted">Cargando tareas...</p>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.taskPage}>
