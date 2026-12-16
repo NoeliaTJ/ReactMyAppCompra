@@ -48,6 +48,9 @@ export const traducciones = {
     panelTareas: "Panel de Tareas",
     tareas: "Tareas",
     formulario: "Formulario",
+    // Añadí estas dos:
+    tarea: "tarea",
+    idioma: "Idioma",
   },
   en: {
     productos: "Products",
@@ -98,6 +101,9 @@ export const traducciones = {
     panelTareas: "Task Panel",
     tareas: "Tasks",
     formulario: "Form",
+    // Añadí estas dos:
+    tarea: "task",
+    idioma: "Language",
   },
   it: {
     productos: "Prodotti",
@@ -148,6 +154,9 @@ export const traducciones = {
     panelTareas: "Pannello Task",
     tareas: "Task",
     formulario: "Modulo",
+    // Añadí estas dos:
+    tarea: "task",
+    idioma: "Lingua",
   },
   fr: {
     productos: "Produits",
@@ -198,6 +207,9 @@ export const traducciones = {
     panelTareas: "Panneau des tâches",
     tareas: "Tâches",
     formulario: "Formulaire",
+    // Añadí estas dos:
+    tarea: "tâche",
+    idioma: "Langue",
   },
 };
 

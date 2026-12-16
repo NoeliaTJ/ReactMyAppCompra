@@ -23,6 +23,12 @@ function App() {
   const [productos, setProductos] = useState(PRODUCTOS_INICIALES);
   const [editandoProducto, setEditandoProducto] = useState(null);
 
+  // Estado de tareas lo muevo aquí para poder pasarlo al Contador
+  const [tareas, setTareas] = useState([
+    { id: 1, title: "Aprender React", done: true },
+    { id: 2, title: "Hacer ejercicio", done: false },
+  ]);
+
   // === Favoritos ===
   const toggleFavorito = (producto) => {
     setFavoritos((prev) => {
@@ -108,8 +114,9 @@ function App() {
         />
       </div>
 
+      {/* Pasé totalTareas al Contador para que muestre el número de tareas */}
       <div id="contador">
-        <Contador idioma={idioma} />
+        <Contador idioma={idioma} totalTareas={tareas.length} />
       </div>
 
       <div id="favoritos">
@@ -148,11 +155,17 @@ function App() {
         />
       </div>
 
+      {/* Pasé anadirACesta y quitarDeCesta a TaskPage para conectar tareas ↔ carrito */}
       <div id="tareas">
-        <TaskPage idioma={idioma} />
+        <TaskPage
+          idioma={idioma}
+          anadirACesta={anadirACesta}
+          quitarDeCesta={quitarDeCesta}
+        />
       </div>
     </Layout>
   );
 }
 
 export default App;
+
